@@ -1,0 +1,595 @@
+MIME-Version: 1.0
+Date: Mon, 29 Dec 2025 13:47:13 +0100
+Message-ID: <CAFBoGmMXtLApdzJ1fousbi2_y36KB2KeB=6KvReG-dnk_NjtWQ@mail.gmail.com>
+Subject: Jeux prototype 2 pour pc local
+From: Marc-Antoine Charpentier <charpentiermarcantoine4@gmail.com>
+To: Marc-Antoine Charpentier <charpentiermarcantoine4@gmail.com>
+Content-Type: multipart/alternative; boundary="000000000000621a0e064716a461"
+
+--000000000000621a0e064716a461
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"fr">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+    <title>Undercover - Labo de Sciences</title>
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --bg: #e8f4f8;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            background-image: radial-gradient(#d1e7dd 1px, transparent 1px)=
+;
+            background-size: 20px 20px;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+
+        .container {
+            background: white; padding: 2rem; border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 90%; max-width: 500px; text-align: center;
+            border: 4px solid var(--dark);
+            position: relative; overflow: hidden;
+        }
+
+        /* D=C3=A9co scientifique */
+        .container::before {
+            content: "=F0=9F=A7=AA"; position: absolute; top: 10px; right: =
+10px;
+font-size: 2rem; opacity: 0.3;
+        }
+
+        h1 { color: var(--dark); text-transform: uppercase; letter-spacing:
+2px; border-bottom: 2px solid var(--dark); padding-bottom: 10px; }
+
+        .hidden { display: none; }
+
+        /* Menu de configuration */
+        .role-selector {
+            display: flex; justify-content: space-between; align-items:
+center;
+            background: #fdfdfd; padding: 12px; margin: 10px 0;
+            border-radius: 10px; border: 2px solid #eee;
+        }
+
+        .role-name { font-weight: bold; color: var(--dark); }
+        .role-desc { font-size: 0.7rem; color: #7f8c8d; font-style: italic;
+}
+
+        .controls { display: flex; align-items: center; gap: 15px; }
+        .btn-qty {
+            width: 30px; height: 30px; border-radius: 5px; border: 2px
+solid var(--dark);
+            background: white; color: var(--dark); font-weight: bold;
+cursor: pointer;
+        }
+        .btn-qty:hover { background: var(--dark); color: white; }
+
+        .main-btn {
+            padding: 15px; margin-top: 20px; width: 100%; border-radius:
+5px;
+            border: 3px solid var(--dark); background-color:
+var(--primary);
+            color: var(--dark); font-weight: bold; cursor: pointer;
+font-size: 1.1rem;
+            box-shadow: 4px 4px 0px var(--dark);
+        }
+        .main-btn:active { transform: translate(2px, 2px); box-shadow: 2px
+2px 0px var(--dark); }
+
+        input[type=3D"text"] {
+            padding: 12px; width: 100%; border-radius: 5px;
+            border: 2px solid var(--dark); box-sizing: border-box;
+margin-top: 10px;
+            background: #fff;
+        }
+
+        .card {
+            background: #f0fff4; padding: 30px; border: 3px solid
+var(--primary);
+            border-radius: 15px; font-size: 1.5rem; color: var(--dark);
+margin: 20px 0;
+            position: relative;
+        }
+
+        .clue-list { text-align: left; background: #fff; padding: 15px;
+border: 2px solid var(--dark); border-radius: 8px; }
+        .clue-item { border-bottom: 1px dashed #ccc; padding: 10px 0;
+color: #333; }
+        .total-info { font-weight: bold; color: var(--secondary);
+margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class=3D"container">
+    <h1>=F0=9F=94=AC LABO-GAME</h1>
+
+    <div id=3D"setupStep">
+        <p class=3D"total-info">=C3=89quipage : <span id=3D"totalDisplay">3=
+</span>
+scientifiques</p>
+
+        <div class=3D"role-selector">
+            <div class=3D"role-info"><span
+class=3D"role-name">CIVILS</span><span class=3D"role-desc">SVT
+experts</span></div>
+            <div class=3D"controls">
+                <button class=3D"btn-qty" onclick=3D"changeQty('civil',
+-1)">-</button>
+                <span class=3D"qty" id=3D"qty-civil">2</span>
+                <button class=3D"btn-qty" onclick=3D"changeQty('civil',
+1)">+</button>
+            </div>
+        </div>
+
+        <div class=3D"role-selector">
+            <div class=3D"role-info"><span
+class=3D"role-name">UNDERCOVER</span><span class=3D"role-desc">L'intrus du
+labo</span></div>
+            <div class=3D"controls">
+                <button class=3D"btn-qty" onclick=3D"changeQty('under',
+-1)">-</button>
+                <span class=3D"qty" id=3D"qty-under">1</span>
+                <button class=3D"btn-qty" onclick=3D"changeQty('under',
+1)">+</button>
+            </div>
+        </div>
+
+        <div class=3D"role-selector">
+            <div class=3D"role-info"><span class=3D"role-name">MR.
+WHITE</span><span class=3D"role-desc">A oubli=C3=A9 sa blouse</span></div>
+            <div class=3D"controls">
+                <button class=3D"btn-qty" onclick=3D"changeQty('white',
+-1)">-</button>
+                <span class=3D"qty" id=3D"qty-white">0</span>
+                <button class=3D"btn-qty" onclick=3D"changeQty('white',
+1)">+</button>
+            </div>
+        </div>
+
+        <button class=3D"main-btn" onclick=3D"startGame()">LANCER
+L'EXP=C3=89RIENCE</button>
+    </div>
+
+    <div id=3D"wordStep" class=3D"hidden">
+        <h2 id=3D"playerViewTitle">Chercheur 1</h2>
+        <div id=3D"wordDisplay" class=3D"card">ANALYSE EN COURS...</div>
+        <button class=3D"main-btn" id=3D"wordBtn" onclick=3D"toggleWord()">=
+VOIR
+LE R=C3=89SULTAT</button>
+    </div>
+
+    <div id=3D"clueStep" class=3D"hidden">
+        <h2 id=3D"playerClueTitle">Chercheur 1</h2>
+        <p>R=C3=A9dige ton rapport d'observation :</p>
+        <input type=3D"text" id=3D"clueInput" placeholder=3D"Ex: C'est un =
+=C3=A9tat de
+la mati=C3=A8re...">
+        <button class=3D"main-btn" onclick=3D"submitClue()">ENREGISTRER</bu=
+tton>
+    </div>
+
+    <div id=3D"finalStep" class=3D"hidden">
+        <h2>RAPPORTS FINAUX</h2>
+        <div id=3D"allClues" class=3D"clue-list"></div>
+        <button class=3D"main-btn" onclick=3D"location.reload()"
+style=3D"background:#95a5a6">NOUVELLE ANALYSE</button>
+    </div>
+</div>
+
+<script>
+    let counts =3D { civil: 2, under: 1, white: 0 };
+    let players =3D [];
+    let clues =3D [];
+    let currentIndex =3D 0;
+    let showingWord =3D false;
+
+    const sciencePairs =3D [
+        {civil: "Proton", undercover: "Neutron"},
+        {civil: "=C3=89lectron", undercover: "=C3=89lectricit=C3=A9"},
+        {civil: "C=C5=93ur", undercover: "Pompe"},
+        {civil: "ADN", undercover: "G=C3=A8ne"},
+        {civil: "Mars", undercover: "Jupiter"},
+        {civil: "Microscope", undercover: "Loupe"},
+        {civil: "Photosynth=C3=A8se", undercover: "Respiration"},
+        {civil: "=C3=89vaporation", undercover: "=C3=89bullition"}
+    ];
+
+    function changeQty(role, delta) {
+        if (counts[role] + delta >=3D 0) {
+            counts[role] +=3D delta;
+            document.getElementById('qty-' + role).innerText =3D counts[rol=
+e];
+            document.getElementById('totalDisplay').innerText =3D
+counts.civil + counts.under + counts.white;
+        }
+    }
+
+    function startGame() {
+        let total =3D counts.civil + counts.under + counts.white;
+        if (total < 3) return alert("Il faut au moins 3 scientifiques !");
+
+        const pair =3D sciencePairs[Math.floor(Math.random() *
+sciencePairs.length)];
+        players =3D [];
+        for(let i=3D0; i<counts.civil; i++) players.push(pair.civil);
+        for(let i=3D0; i<counts.under; i++) players.push(pair.undercover);
+        for(let i=3D0; i<counts.white; i++) players.push("TU ES MR. WHITE")=
+;
+        players.sort(() =3D> Math.random() - 0.5);
+
+        document.getElementById("setupStep").classList.add("hidden");
+        document.getElementById("wordStep").classList.remove("hidden");
+        updateWordScreen();
+    }
+
+    function updateWordScreen() {
+        document.getElementById("playerViewTitle").innerText =3D
+"Scientifique " + (currentIndex + 1);
+        document.getElementById("wordDisplay").innerText =3D "=F0=9F=A7=AA =
+????";
+        document.getElementById("wordBtn").innerText =3D "ANALYSER LE MOT";
+    }
+
+    function toggleWord() {
+        if (!showingWord) {
+            document.getElementById("wordDisplay").innerText =3D
+players[currentIndex];
+            document.getElementById("wordBtn").innerText =3D "CRAINDRE LA
+FUITE (CACHER)";
+            showingWord =3D true;
+        } else {
+            showingWord =3D false;
+            currentIndex++;
+            if (currentIndex < players.length) { updateWordScreen(); }
+            else {
+                currentIndex =3D 0;
+                document.getElementById("wordStep").classList.add("hidden")=
+;
+
+document.getElementById("clueStep").classList.remove("hidden");
+                updateClueScreen();
+            }
+        }
+    }
+
+    function updateClueScreen() {
+        document.getElementById("playerClueTitle").innerText =3D
+"Scientifique " + (currentIndex + 1);
+        document.getElementById("clueInput").value =3D "";
+    }
+
+    function submitClue() {
+        const val =3D document.getElementById("clueInput").value;
+        if (val.trim() =3D=3D=3D "") return alert("Le rapport est vide !");
+        clues.push("=F0=9F=94=AC Chercheur " + (currentIndex + 1) + " : " +=
+ val);
+        currentIndex++;
+        if (currentIndex < players.length) { updateClueScreen(); }
+        else { showFinal(); }
+    }
+
+    function showFinal() {
+        document.getElementById("clueStep").classList.add("hidden");
+        document.getElementById("finalStep").classList.remove("hidden");
+        const list =3D document.getElementById("allClues");
+        clues.forEach(c =3D> {
+            const div =3D document.createElement("div");
+            div.className =3D "clue-item";
+            div.innerText =3D c;
+            list.appendChild(div);
+        });
+    }
+</script>
+</body>
+</html>
+
+--000000000000621a0e064716a461
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">&lt;!DOCTYPE html&gt;<div dir=3D"auto">&lt;html lang=3D&q=
+uot;fr&quot;&gt;</div><div dir=3D"auto">&lt;head&gt;</div><div dir=3D"auto"=
+>=C2=A0 =C2=A0 &lt;meta charset=3D&quot;UTF-8&quot;&gt;</div><div dir=3D"au=
+to">=C2=A0 =C2=A0 &lt;meta name=3D&quot;viewport&quot; content=3D&quot;widt=
+h=3Ddevice-width, initial-scale=3D1.0&quot;&gt;</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 &lt;title&gt;Undercover - Labo de Sciences&lt;/title&gt;</div><d=
+iv dir=3D"auto">=C2=A0 =C2=A0 &lt;style&gt;</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 :root {</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 --primary: #2ecc71;</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 --secondary: #3498db;</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 --dark: #2c3e50;</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 --bg: #e8f4f8;</div><di=
+v dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 body {=C2=A0</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 font-family: &#39;Couri=
+er New&#39;, Courier, monospace;=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 background-color: var(--bg);=C2=A0</div><div d=
+ir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background-image: rad=
+ial-gradient(#d1e7dd 1px, transparent 1px);</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background-size: 20px 20px;</div><div di=
+r=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 display: flex; justify=
+-content: center; align-items: center;=C2=A0</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 min-height: 100vh; margin: 0;=C2=A0</div=
+><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .container {=C2=A0</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background: w=
+hite; padding: 2rem; border-radius: 20px;=C2=A0</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 box-shadow: 0 15px 35px rgba(0,0,0,0=
+.15);=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 width: 90%; max-width: 500px; text-align: center;=C2=A0</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 border: 4px solid var(-=
+-dark);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 po=
+sition: relative; overflow: hidden;</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 /* D=C3=A9co scientifique */</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 .container::before {</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 content: &quot;=F0=9F=A7=AA&quot;; p=
+osition: absolute; top: 10px; right: 10px; font-size: 2rem; opacity: 0.3;</=
+div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto">=
+<br></div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 h1 { color: var(--d=
+ark); text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px so=
+lid var(--dark); padding-bottom: 10px; }</div><div dir=3D"auto"><br></div><=
+div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .hidden { display: none; }</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Menu de configuration */</div><div dir=3D"=
+auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .role-selector {=C2=A0</div><div dir=3D"a=
+uto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 display: flex; justify-conte=
+nt: space-between; align-items: center;=C2=A0</div><div dir=3D"auto">=C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background: #fdfdfd; padding: 12px; mar=
+gin: 10px 0;=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 border-radius: 10px; border: 2px solid #eee;</div><div dir=3D"au=
+to">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .role-name { font-weight: bold; color=
+: var(--dark); }</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .role-d=
+esc { font-size: 0.7rem; color: #7f8c8d; font-style: italic; }</div><div di=
+r=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .control=
+s { display: flex; align-items: center; gap: 15px; }</div><div dir=3D"auto"=
+>=C2=A0 =C2=A0 =C2=A0 =C2=A0 .btn-qty {=C2=A0</div><div dir=3D"auto">=C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 width: 30px; height: 30px; border-radiu=
+s: 5px; border: 2px solid var(--dark);=C2=A0</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background: white; color: var(--dark); f=
+ont-weight: bold; cursor: pointer;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 }</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .btn-qty:ho=
+ver { background: var(--dark); color: white; }</div><div dir=3D"auto"><br><=
+/div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .main-btn {=C2=A0</div><=
+div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 padding: 15px; m=
+argin-top: 20px; width: 100%; border-radius: 5px;=C2=A0</div><div dir=3D"au=
+to">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 border: 3px solid var(--dark)=
+; background-color: var(--primary);=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 color: var(--dark); font-weight: bold; curs=
+or: pointer; font-size: 1.1rem;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 box-shadow: 4px 4px 0px var(--dark);</div><div dir=3D=
+"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 .main-btn:active { transform: translate(2px, 2px); box-shadow=
+: 2px 2px 0px var(--dark); }</div><div dir=3D"auto"><br></div><div dir=3D"a=
+uto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 input[type=3D&quot;text&quot;] {=C2=A0</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 padding: 12px=
+; width: 100%; border-radius: 5px;=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 border: 2px solid var(--dark); box-sizing: =
+border-box; margin-top: 10px;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 background: #fff;</div><div dir=3D"auto">=C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 }</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0</=
+div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .card {=C2=A0</div><div d=
+ir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 background: #f0fff4; =
+padding: 30px; border: 3px solid var(--primary);=C2=A0</div><div dir=3D"aut=
+o">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 border-radius: 15px; font-size=
+: 1.5rem; color: var(--dark); margin: 20px 0;=C2=A0</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 position: relative;</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></div><d=
+iv dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .clue-list { text-align: left; =
+background: #fff; padding: 15px; border: 2px solid var(--dark); border-radi=
+us: 8px; }</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .clue-item { =
+border-bottom: 1px dashed #ccc; padding: 10px 0; color: #333; }</div><div d=
+ir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 .total-info { font-weight: bold; co=
+lor: var(--secondary); margin-bottom: 10px; }</div><div dir=3D"auto">=C2=A0=
+ =C2=A0 &lt;/style&gt;</div><div dir=3D"auto">&lt;/head&gt;</div><div dir=
+=3D"auto">&lt;body&gt;</div><div dir=3D"auto"><br></div><div dir=3D"auto">&=
+lt;div class=3D&quot;container&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 &lt;h1&gt;=F0=9F=94=AC LABO-GAME&lt;/h1&gt;</div><div dir=3D"auto">=C2=
+=A0 =C2=A0=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;div id=3D&quot;se=
+tupStep&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;p =
+class=3D&quot;total-info&quot;&gt;=C3=89quipage : &lt;span id=3D&quot;total=
+Display&quot;&gt;3&lt;/span&gt; scientifiques&lt;/p&gt;</div><div dir=3D"au=
+to">=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 &lt;div class=3D&quot;role-selector&quot;&gt;</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;div class=3D&quot;r=
+ole-info&quot;&gt;&lt;span class=3D&quot;role-name&quot;&gt;CIVILS&lt;/span=
+&gt;&lt;span class=3D&quot;role-desc&quot;&gt;SVT experts&lt;/span&gt;&lt;/=
+div&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &l=
+t;div class=3D&quot;controls&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;button class=3D&quot;btn-qty=
+&quot; onclick=3D&quot;changeQty(&#39;civil&#39;, -1)&quot;&gt;-&lt;/button=
+&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 &lt;span class=3D&quot;qty&quot; id=3D&quot;qty-civil&quot;&gt;2=
+&lt;/span&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &lt;button class=3D&quot;btn-qty&quot; onclick=3D&quot;ch=
+angeQty(&#39;civil&#39;, 1)&quot;&gt;+&lt;/button&gt;</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;/div&gt;</div><div dir=3D"a=
+uto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;/div&gt;</div><div dir=3D"auto"><br></=
+div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;div class=3D&quot;rol=
+e-selector&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 &lt;div class=3D&quot;role-info&quot;&gt;&lt;span class=3D&quot;=
+role-name&quot;&gt;UNDERCOVER&lt;/span&gt;&lt;span class=3D&quot;role-desc&=
+quot;&gt;L&#39;intrus du labo&lt;/span&gt;&lt;/div&gt;</div><div dir=3D"aut=
+o">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;div class=3D&quot;controls=
+&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 &lt;button class=3D&quot;btn-qty&quot; onclick=3D&quot;chang=
+eQty(&#39;under&#39;, -1)&quot;&gt;-&lt;/button&gt;</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;span class=3D&q=
+uot;qty&quot; id=3D&quot;qty-under&quot;&gt;1&lt;/span&gt;</div><div dir=3D=
+"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;button c=
+lass=3D&quot;btn-qty&quot; onclick=3D&quot;changeQty(&#39;under&#39;, 1)&qu=
+ot;&gt;+&lt;/button&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 &lt;/div&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 &lt;/div&gt;</div><div dir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 &lt;div class=3D&quot;role-selector&quot;&gt;</div><di=
+v dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;div class=3D&q=
+uot;role-info&quot;&gt;&lt;span class=3D&quot;role-name&quot;&gt;MR. WHITE&=
+lt;/span&gt;&lt;span class=3D&quot;role-desc&quot;&gt;A oubli=C3=A9 sa blou=
+se&lt;/span&gt;&lt;/div&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &lt;div class=3D&quot;controls&quot;&gt;</div><div dir=3D=
+"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;button c=
+lass=3D&quot;btn-qty&quot; onclick=3D&quot;changeQty(&#39;white&#39;, -1)&q=
+uot;&gt;-&lt;/button&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;span class=3D&quot;qty&quot; id=3D&quot;qt=
+y-white&quot;&gt;0&lt;/span&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;button class=3D&quot;btn-qty&quot; =
+onclick=3D&quot;changeQty(&#39;white&#39;, 1)&quot;&gt;+&lt;/button&gt;</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;/div&gt;<=
+/div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;/div&gt;</div><div d=
+ir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;but=
+ton class=3D&quot;main-btn&quot; onclick=3D&quot;startGame()&quot;&gt;LANCE=
+R L&#39;EXP=C3=89RIENCE&lt;/button&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0=
+ &lt;/div&gt;</div><div dir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=
+=A0 &lt;div id=3D&quot;wordStep&quot; class=3D&quot;hidden&quot;&gt;</div><=
+div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;h2 id=3D&quot;playerViewTi=
+tle&quot;&gt;Chercheur 1&lt;/h2&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 &lt;div id=3D&quot;wordDisplay&quot; class=3D&quot;card&quot;=
+&gt;ANALYSE EN COURS...&lt;/div&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 &lt;button class=3D&quot;main-btn&quot; id=3D&quot;wordBtn&qu=
+ot; onclick=3D&quot;toggleWord()&quot;&gt;VOIR LE R=C3=89SULTAT&lt;/button&=
+gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;/div&gt;</div><div dir=3D"auto=
+"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;div id=3D&quot;clueStep&quo=
+t; class=3D&quot;hidden&quot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 &lt;h2 id=3D&quot;playerClueTitle&quot;&gt;Chercheur 1&lt;/h2&gt=
+;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;p&gt;R=C3=A9dige t=
+on rapport d&#39;observation :&lt;/p&gt;</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &lt;input type=3D&quot;text&quot; id=3D&quot;clueInput&qu=
+ot; placeholder=3D&quot;Ex: C&#39;est un =C3=A9tat de la mati=C3=A8re...&qu=
+ot;&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;button class=
+=3D&quot;main-btn&quot; onclick=3D&quot;submitClue()&quot;&gt;ENREGISTRER&l=
+t;/button&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;/div&gt;</div><div d=
+ir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;div id=3D&quot;fi=
+nalStep&quot; class=3D&quot;hidden&quot;&gt;</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 &lt;h2&gt;RAPPORTS FINAUX&lt;/h2&gt;</div><div dir=3D"=
+auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;div id=3D&quot;allClues&quot; class=
+=3D&quot;clue-list&quot;&gt;&lt;/div&gt;</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &lt;button class=3D&quot;main-btn&quot; onclick=3D&quot;l=
+ocation.reload()&quot; style=3D&quot;background:#95a5a6&quot;&gt;NOUVELLE A=
+NALYSE&lt;/button&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 &lt;/div&gt;</di=
+v><div dir=3D"auto">&lt;/div&gt;</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">&lt;script&gt;</div><div dir=3D"auto">=C2=A0 =C2=A0 let counts =
+=3D { civil: 2, under: 1, white: 0 };</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+let players =3D [];</div><div dir=3D"auto">=C2=A0 =C2=A0 let clues =3D [];<=
+/div><div dir=3D"auto">=C2=A0 =C2=A0 let currentIndex =3D 0;</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 let showingWord =3D false;</div><div dir=3D"auto"><=
+br></div><div dir=3D"auto">=C2=A0 =C2=A0 const sciencePairs =3D [</div><div=
+ dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil: &quot;Proton&quot;, under=
+cover: &quot;Neutron&quot;},</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 {civil: &quot;=C3=89lectron&quot;, undercover: &quot;=C3=89lectricit=
+=C3=A9&quot;},</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil: &=
+quot;C=C5=93ur&quot;, undercover: &quot;Pompe&quot;},</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil: &quot;ADN&quot;, undercover: &quot;G=
+=C3=A8ne&quot;},</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil:=
+ &quot;Mars&quot;, undercover: &quot;Jupiter&quot;},</div><div dir=3D"auto"=
+>=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil: &quot;Microscope&quot;, undercover: &q=
+uot;Loupe&quot;},</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil=
+: &quot;Photosynth=C3=A8se&quot;, undercover: &quot;Respiration&quot;},</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 {civil: &quot;=C3=89vaporat=
+ion&quot;, undercover: &quot;=C3=89bullition&quot;}</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 ];</div><div dir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =
+=C2=A0 function changeQty(role, delta) {</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 if (counts[role] + delta &gt;=3D 0) {</div><div dir=3D"au=
+to">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 counts[role] +=3D delta;</div=
+><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getEl=
+ementById(&#39;qty-&#39; + role).innerText =3D counts[role];</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById=
+(&#39;totalDisplay&#39;).innerText =3D counts.civil + counts.under + counts=
+.white;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></div><div dir=3D"auto=
+">=C2=A0 =C2=A0 function startGame() {</div><div dir=3D"auto">=C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 let total =3D counts.civil + counts.under + counts.white;</d=
+iv><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (total &lt; 3) return a=
+lert(&quot;Il faut au moins 3 scientifiques !&quot;);</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0</div><div dir=3D"auto">=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 const pair =3D sciencePairs[Math.floor(Math.random() * scienc=
+ePairs.length)];</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 players=
+ =3D [];</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 for(let i=3D0; =
+i&lt;counts.civil; i++) players.push(pair.civil);</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 for(let i=3D0; i&lt;counts.under; i++) players.=
+push(pair.undercover);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 f=
+or(let i=3D0; i&lt;counts.white; i++) players.push(&quot;TU ES MR. WHITE&qu=
+ot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 players.sort(() =
+=3D&gt; Math.random() - 0.5);</div><div dir=3D"auto"><br></div><div dir=3D"=
+auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&quot;setupStep&q=
+uot;).classList.add(&quot;hidden&quot;);</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 document.getElementById(&quot;wordStep&quot;).classList.r=
+emove(&quot;hidden&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 updateWordScreen();</div><div dir=3D"auto">=C2=A0 =C2=A0 }</div><div di=
+r=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 function updateWordScr=
+een() {</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElem=
+entById(&quot;playerViewTitle&quot;).innerText =3D &quot;Scientifique &quot=
+; + (currentIndex + 1);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+document.getElementById(&quot;wordDisplay&quot;).innerText =3D &quot;=F0=9F=
+=A7=AA ????&quot;;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 docum=
+ent.getElementById(&quot;wordBtn&quot;).innerText =3D &quot;ANALYSER LE MOT=
+&quot;;</div><div dir=3D"auto">=C2=A0 =C2=A0 }</div><div dir=3D"auto"><br><=
+/div><div dir=3D"auto">=C2=A0 =C2=A0 function toggleWord() {</div><div dir=
+=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!showingWord) {</div><div dir=3D"=
+auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&qu=
+ot;wordDisplay&quot;).innerText =3D players[currentIndex];</div><div dir=3D=
+"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&q=
+uot;wordBtn&quot;).innerText =3D &quot;CRAINDRE LA FUITE (CACHER)&quot;;</d=
+iv><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 showingWord =
+=3D true;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 } else {</div>=
+<div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 showingWord =3D=
+ false;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 cu=
+rrentIndex++;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 if (currentIndex &lt; players.length) { updateWordScreen(); }=C2=A0</di=
+v><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {=C2=A0<=
+/div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 currentIndex =3D 0;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&quot;wordStep&quot;).c=
+lassList.add(&quot;hidden&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&quot;clueSt=
+ep&quot;).classList.remove(&quot;hidden&quot;);</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 updateClueScreen();</d=
+iv><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div =
+dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 }</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 }</div><div dir=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 f=
+unction updateClueScreen() {</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 document.getElementById(&quot;playerClueTitle&quot;).innerText =3D &=
+quot;Scientifique &quot; + (currentIndex + 1);</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 document.getElementById(&quot;clueInput&quot;).val=
+ue =3D &quot;&quot;;</div><div dir=3D"auto">=C2=A0 =C2=A0 }</div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">=C2=A0 =C2=A0 function submitClue() {=
+</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 const val =3D document.=
+getElementById(&quot;clueInput&quot;).value;</div><div dir=3D"auto">=C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 if (val.trim() =3D=3D=3D &quot;&quot;) return alert(&q=
+uot;Le rapport est vide !&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 clues.push(&quot;=F0=9F=94=AC Chercheur &quot; + (currentIndex +=
+ 1) + &quot; : &quot; + val);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 currentIndex++;</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 i=
+f (currentIndex &lt; players.length) { updateClueScreen(); }=C2=A0</div><di=
+v dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 else { showFinal(); }</div><div =
+dir=3D"auto">=C2=A0 =C2=A0 }</div><div dir=3D"auto"><br></div><div dir=3D"a=
+uto">=C2=A0 =C2=A0 function showFinal() {</div><div dir=3D"auto">=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 document.getElementById(&quot;clueStep&quot;).classList.a=
+dd(&quot;hidden&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+document.getElementById(&quot;finalStep&quot;).classList.remove(&quot;hidde=
+n&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 const list =3D=
+ document.getElementById(&quot;allClues&quot;);</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 clues.forEach(c =3D&gt; {</div><div dir=3D"auto">=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const div =3D document.createElem=
+ent(&quot;div&quot;);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 div.className =3D &quot;clue-item&quot;;</div><div dir=3D"aut=
+o">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 div.innerText =3D c;</div><div=
+ dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 list.appendChild(di=
+v);</div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 });</div><div dir=3D=
+"auto">=C2=A0 =C2=A0 }</div><div dir=3D"auto">&lt;/script&gt;</div><div dir=
+=3D"auto">&lt;/body&gt;</div><div dir=3D"auto">&lt;/html&gt;</div></div>
+
+--000000000000621a0e064716a461--
